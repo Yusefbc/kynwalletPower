@@ -4,13 +4,13 @@
 
 ### D1. Integrar Registro en la navegación local existente
 
-**Decisión**: usar estado de composición en `App` para alternar entre Inicio de sesión y Registro, sin introducir React Router ni una ruta adicional, dado que el repositorio actual no usa enrutador.
+**Decisión**: usar `window.location.pathname` y la History API para implementar las rutas `/login` y `/registro`, sin introducir React Router ni una nueva dependencia.
 
-**Rationale**: satisface el recorrido solicitado, reutiliza el flujo existente y evita una dependencia nueva. Permite que «Regístrate» abra Registro y «Iniciar sesión» vuelva al inicio.
+**Rationale**: satisface las rutas requeridas, reutiliza el flujo existente y evita una dependencia nueva. Permite navegación directa y con los botones de la interfaz.
 
 **Alternativas consideradas**:
 - React Router: rechazada por YAGNI; no existe una necesidad aprobada de rutas profundas.
-- Rutas basadas en `window.location`: rechazada por añadir complejidad innecesaria al demo local.
+- Solo estado interno: rechazada porque no satisface `/login` y `/registro` como rutas navegables.
 
 ### D2. Extender el modelo de autenticación
 
@@ -24,7 +24,7 @@
 
 ### D3. Validación compartida
 
-**Decisión**: reutilizar `normalizeEmail`, `isValidEmail` y `isValidPasswordLength` desde `domain/validation.ts`. Añadir validación específica de nombre, confirmación y aceptación de privacidad como funciones puras del dominio.
+**Decisión**: reutilizar `normalizeEmail`, `isValidEmail` y `isValidPasswordLength` desde `domain/validation.ts`. Añadir validación específica de nombre, confirmación y aceptación de términos y condiciones como funciones puras del dominio.
 
 **Rationale**: elimina duplicación de reglas ya existentes y mantiene las reglas de negocio fuera de React.
 

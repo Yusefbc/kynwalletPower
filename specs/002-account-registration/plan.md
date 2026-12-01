@@ -93,7 +93,9 @@ tests se mantienen junto al código como *.test.ts y *.test.tsx
 
 ### Flujo de navegación
 
-`App` administra el estado de vista `login | registration | welcome`. `LoginForm` no implementa Registro directamente. «Regístrate» cambia la vista; «Volver al inicio de sesión» la restaura; el éxito reemplaza Registro por una confirmación que ofrece «Iniciar sesión» y prellena el correo registrado.
+El estado inicial reconoce `window.location.pathname` y muestra `/login` o `/registro`. `App` usa la History API nativa para navegar sin añadir React Router ni una dependencia nueva. «Regístrate» navega a `/registro`; «¿Ya tienes cuenta? Inicia sesión» navega a `/login`. Después de un registro exitoso se navega a `/login` y se muestra el mensaje `Cuenta creada correctamente` con el correo registrado prellenado.
+
+El navegador debe responder a `popstate` para volver entre las rutas. Las rutas desconocidas pueden mostrarse como `/login` de forma compatible con el demo local, evitando una pantalla de error adicional.
 
 ### Dominio
 
@@ -116,7 +118,7 @@ Cada error específico se muestra junto al campo correspondiente mediante `TextF
 
 ### Confirmación y reintento
 
-El éxito muestra una confirmación accesible con acción «Iniciar sesión». El correo registrado se pasa al estado de Inicio de sesión prellenado. Ante `unavailable`, se muestra `Alert tone="error"`, se conserva nombre/correo y se habilita otro envío.
+El éxito navega a `/login`, muestra el mensaje accesible «Cuenta creada correctamente» y deja el correo registrado prellenado. No debe existir una pantalla intermedia con botón «Iniciar sesión». Ante `unavailable`, se muestra `Alert tone="error"`, se conserva nombre/correo y se habilita otro envío.
 
 ### Figma y revisión visual
 
@@ -127,7 +129,7 @@ Consultar el frame «04 · Registro» requiere `get_design_context` y `get_scree
 #### Rojo
 
 Escribir primero pruebas que fallen para:
-- registro válido y inicio posterior con la nueva cuenta;
+- registro válido seguido de navegación a `/login` y inicio posterior;
 - correo duplicado con mayúsculas y espacios;
 - nombre vacío;
 - correo inválido;
@@ -140,7 +142,10 @@ Escribir primero pruebas que fallen para:
 - reintento recuperable;
 - navegación entre Registro e Inicio de sesión;
 - doble envío y cuenta duplicada;
-- navegación por teclado y roles/errores accesibles.
+- navegación por teclado y roles/errores accesibles;
+- los botones Google y Apple muestran «Próximamente»;
+- las rutas `/login` y `/registro` responden a navegación directa y botones;
+- responsive desktop con dos paneles y móvil con solo formulario;
 
 #### Verde
 
@@ -165,6 +170,9 @@ Consolidar normalización y mensajes únicos, reducir código duplicado, mantene
 | FR-016 | ausencia de persistencia tras recarga |
 | FR-017/FR-018 | aceptación conjunta |
 | SC-003/SC-006 | accesibilidad y foco |
+| FR-021/FR-022 | texto Crear cuenta y alertas Próximamente |
+| FR-023/SC-009 | breakpoint móvil y composición desktop |
+| FR-001/FR-002/FR-015/SC-007 | rutas `/login`, `/registro` y mensaje de éxito |
 
 ## Verificaciones antes de integrar
 
@@ -180,7 +188,7 @@ Consolidar normalización y mensajes únicos, reducir código duplicado, mantene
 
 ## Alcance futuro excluido
 
-Backend, cuentas reales, persistencia después de recarga, verificación de correo, recuperación de contraseña, Google, Apple, y verificación de identidad.
+Backend, cuentas reales, persistencia después de recarga, verificación de correo, recuperación de contraseña, autenticación social real y verificación de identidad. Google y Apple permanecen en alcance como botones que muestran «Próximamente».
 
 ## Fase posterior a plan
 
@@ -189,3 +197,15 @@ Generar tareas dependencias, pruebas rojas y implementación incremental mediant
 ## Complexity Tracking
 
 No se esperan violaciones justificadas. El plan mantiene una sola colección en memoria compartida y reutiliza puertos/componentes existentes. Cualquier desviación posterior debe documentarse y aprobarse conforme a la Constitución.
+
+### Formulario de Registro
+
+- Campos controlados: nombre completo, correo electrónico, contraseña y confirmar contraseña.
+- Checkbox único: acepta los términos y condiciones.
+- Botón principal: texto exacto «Crear cuenta»; válido solo si pasan todas las validaciones.
+- Botones Google y Apple: ejecutan una acción de presentación que muestra «Próximamente» y no realizan autenticación ni crean cuentas.
+- Validación inline y foco al primer campo inválido; las acciones sociales no alteran los datos del formulario.
+
+### Responsive
+
+En escritorio, Registro conserva la composición de dos paneles: panel de marca y panel de formulario. En móvil se oculta el panel de marca y el formulario ocupa el ancho disponible. Los tamaños existentes de controles y la navegación por teclado se mantienen; el cambio responsive no altera reglas de validación ni contenido.

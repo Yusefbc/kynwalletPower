@@ -20,13 +20,17 @@ Abrir la URL local mostrada por Vite.
 
 1. Desde Inicio de sesión, seleccionar «Regístrate».
 2. Completar nombre, correo válido, contraseña de 8 a 128 caracteres y confirmación coincidente.
-3. Marcar la casilla conjunta de términos y privacidad.
-4. Enviar el formulario.
-5. Verificar la confirmación y seleccionar «Iniciar sesión».
-6. Comprobar que el correo aparece prellenado.
-7. Introducir la contraseña creada e iniciar sesión.
+3. Marcar la casilla de aceptación de términos y condiciones.
+4. Seleccionar «Crear cuenta».
+5. Verificar que la aplicación navega a `/login`, muestra «Cuenta creada correctamente» y prellena el correo.
 
-Resultado esperado: el nuevo usuario inicia sesión sin recargar la página.
+### Acciones sociales y responsive
+
+1. Seleccionar Google o Apple en `/registro` y verificar el mensaje «Próximamente».
+2. Abrir `/registro` en escritorio y verificar dos paneles.
+3. Abrir `/registro` en móvil y verificar que solo aparece el formulario.
+
+Resultado esperado: las acciones sociales no crean cuentas y el responsive oculta el panel de marca en móvil.
 
 ### Correo duplicado normalizado
 
