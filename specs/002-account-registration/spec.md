@@ -8,6 +8,15 @@
 
 **Input**: User description: "Pantalla de Registro para que un nuevo cliente de KynWallet pueda crear una cuenta de demostración."
 
+## Clarifications
+
+### Session 2026-12-01
+
+- Q: ¿Qué debe ocurrir inmediatamente después de registrar una cuenta con éxito? → A: Mostrar una confirmación con un botón «Iniciar sesión» que lleve al formulario de inicio con el correo ya completado.
+- Q: ¿Debe ser obligatorio aceptar los términos y la privacidad antes de registrar la cuenta? → A: Sí, el usuario debe marcar explícitamente ambos conceptos antes de enviar.
+- Q: ¿Qué debe hacerse con contraseña y confirmación después de una falla de registro? → A: Conservarlas en errores de validación específicos y limpiarlas ante una falla general.
+- Q: ¿Debe mostrar una sola casilla que acepte términos y privacidad, o dos casillas independientes? → A: Una sola casilla conjunta para términos y privacidad.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Crear una cuenta de demostración (Priority: P1)
@@ -20,8 +29,8 @@ Un nuevo cliente abre la pantalla de Registro desde el enlace «Regístrate» de
 
 **Acceptance Scenarios**:
 
-1. **Given** el usuario está en la pantalla de Registro, **When** completa nombre, correo, contraseña, confirmación y condiciones válidas y envía el formulario, **Then** se crea la cuenta de demostración y aparece una confirmación.
-2. **Given** una cuenta de demostración se creó correctamente, **When** el usuario inicia sesión con sus credenciales antes de recargar o cerrar la aplicación, **Then** la autenticación se completa con esa cuenta.
+1. **Given** el usuario está en la pantalla de Registro, **When** completa nombre, correo, contraseña, confirmación y acepta explícitamente términos y privacidad y envía el formulario, **Then** se crea la cuenta de demostración y aparece una confirmación.
+2. **Given** el registro terminó correctamente, **When** el usuario selecciona «Iniciar sesión», **Then** vuelve al formulario de inicio de sesión con el correo registrado completado.
 3. **Given** el usuario está en la pantalla de Registro, **When** selecciona «Volver al inicio de sesión», **Then** retorna al formulario de inicio de sesión sin crear una cuenta.
 
 ---
@@ -86,8 +95,12 @@ Si el registro no puede completarse por una falla general, el usuario conserva n
 - **FR-012**: El sistema DEBE mostrar mensajes junto al campo correspondiente para errores específicos de nombre, correo, contraseña y confirmación.
 - **FR-013**: Ante una falla general, el sistema DEBE mostrar un mensaje general de reintento sin revelar detalles internos.
 - **FR-014**: Ante cualquier validación o falla fallida, el sistema DEBE conservar los valores ingresados de nombre y correo.
-- **FR-015**: Después de un registro exitoso, el sistema DEBE mostrar confirmación y permitir continuar hacia el inicio de sesión.
+- **FR-015**: Después de un registro exitoso, el sistema DEBE mostrar una confirmación con una acción «Iniciar sesión» que lleve al formulario de inicio y deje completado el correo registrado.
 - **FR-016**: Las cuentas de demostración NO DEBEN persistirse al recargar o cerrar la aplicación.
+- **FR-017**: El sistema DEBE requerir una única aceptación explícita de términos y condiciones y políticas de privacidad antes de registrar la cuenta.
+- **FR-018**: El sistema DEBE rechazar el envío del formulario si la casilla conjunta de términos y privacidad no ha sido aceptada, y debe colocar el foco en esa casilla.
+- **FR-019**: Después de una validación específica fallida, el sistema DEBE conservar los valores de contraseña y confirmación para facilitar la corrección.
+- **FR-020**: Después de una falla general, el sistema DEBE limpiar los valores de contraseña y confirmación y conservar nombre y correo.
 
 ### Key Entities *(include if feature involves data)*
 
